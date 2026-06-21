@@ -17,6 +17,8 @@ Two columns filling the full viewport, no scrolling:
 - **Left (~78% width):** Day grid
 - **Right (~22% width):** Sidebar — event list + edit form
 
+The sidebar is collapsible. A small toggle button (minimal, e.g. `‹` / `›` chevron) sits at the top-right of the sidebar. When collapsed, the sidebar disappears entirely and the day grid reflows to fill the full viewport — squares resize responsively to fill the new space. Toggling back restores the sidebar. Collapse state is persisted in localStorage so it survives page refresh.
+
 ### Day Grid
 
 365 day squares in CSS `display: grid` with `grid-auto-flow: row` and `repeat(auto-fill, minmax(..., 1fr))`. Squares maintain `aspect-ratio: 1`. The column count is determined by the viewport so squares stay square and fill the available space.
@@ -109,7 +111,8 @@ Event colors are the only chromatic elements in the UI. Everything else is warm 
 }
 ```
 
-Key: `year-calendar-events`
+Key: `year-calendar-events`  
+Sidebar collapse state: `year-calendar-sidebar-collapsed` (boolean)
 
 ### Data layer
 
@@ -146,6 +149,7 @@ src/
 - Click day square — open edit form for that date
 - Click list item — open edit form for that event's date
 - Click different day while editing — switch to that day's form
+- Click sidebar toggle — collapse/expand sidebar; grid reflows responsively
 
 ---
 
