@@ -1,0 +1,34 @@
+.day-square {
+  aspect-ratio: 1;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2px;
+  transition: background 0.08s ease;
+}
+
+.day-square.past    { background: var(--day-past); }
+.day-square.future  { background: var(--day-future); }
+.day-square.today   { background: var(--day-future); box-shadow: inset 0 0 0 1.5px var(--day-today-ring); }
+
+.day-square.hovered-month { background: var(--month-hover); }
+.day-square.today.hovered-month { background: var(--month-hover); box-shadow: inset 0 0 0 1.5px var(--day-today-ring); }
+
+.day-square.selected { outline: 1.5px solid var(--text-primary); outline-offset: -1px; }
+
+.event-dots {
+  display: flex;
+  gap: 1.5px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0 2px;
+}
+
+.event-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}

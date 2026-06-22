@@ -1,0 +1,68 @@
+import { useState, useRef, useEffect, useMemo, useCallback } from 'react'
+import DaySquare from './DaySquare'
+import { getAllDaysOfYear, getDayStatus, getMonthIndex, getMonthName, formatDate } from '../lib/dates'
+import './DayGrid.css'
+
+const YEAR = 2026
+const DAYS = getAllDaysOfYear(YEAR)
+
+export default function DayGrid({ events, selectedDate, onDayClick }) {
+  const wrapperRef = useRef(null)
+  const [gridCols, setGridCols] = useState(30)
+  const [hoveredMonth, setHoveredMonth] = useState(null)
+
+  useEffect(() => {
+    const el = wrapperRef.current
+    if (!el) return
+    const calculate = () => {
+      const w = el.offsetWidth
+      const h = el.offsetHeight
+      const cols = Math.round(Math.sqrt(365 * w / h))
+      setGridCols(Math.max(cols, 10))
+    }
+    calculate()
+    const ro = new ResizeObserver(calculate)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  const eventsByDate = useMemo(() => {
+    const map = {}
+    for (const e of events) {
+      if (!map[e.date]) map[e.date] = []
+      map[e.date].push(e)
+    }
+    return map
+  }, [events])
+
+  const handleMouseLeave = useCallback(() => setHoveredMonth(null), [])
+
+  return (
+    <div className="day-grid-wrapper" ref={wrapperRef} onMouseLeave={handleMouseLeave}>
+      {hoveredMonth !== null && (
+        <div className="month-label">{getMonthName(hoveredMonth)}</div>
+      )}
+      <div
+        className="day-grid"
+        style={{ gridTemplateColumns: `repeat(${gridCols}, 1fr)` }}
+      >
+        {DAYS.map((date) => {
+          const dateStr = formatDate(date)
+          const monthIdx = getMonthIndex(date)
+          return (
+            <DaySquare
+              key={dateStr}
+              date={date}
+              status={getDayStatus(date)}
+              events={eventsByDate[dateStr] ?? []}
+              isHoveredMonth={hoveredMonth === monthIdx}
+              isSelected={selectedDate === dateStr}
+              onClick={onDayClick}
+              onMouseEnter={() => setHoveredMonth(monthIdx)}
+            />
+          )
+        })}
+      </div>
+    </div>
+  )
+}
