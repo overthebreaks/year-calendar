@@ -3,7 +3,7 @@ import EventList from './EventList'
 import EditForm from './EditForm'
 import './Sidebar.css'
 
-export default function Sidebar({ collapsed, onToggle, selectedDate, selectedEventId, events, onSave, onDelete, onSelectDate, onSelectEvent, onClose }) {
+export default function Sidebar({ collapsed, onToggle, selectedDate, selectedEventId, events, onSave, onDelete, onSelectEvent, onClose }) {
   const selectedEvent = useMemo(() => {
     if (!selectedEventId) return null
     return events.find(e => e.id === selectedEventId) ?? null
