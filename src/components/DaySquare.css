@@ -4,7 +4,6 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 2px;
   transition: background 0.08s ease;
 }
 
@@ -17,17 +16,38 @@
 
 .day-square.selected { outline: 1.5px solid var(--text-primary); outline-offset: -1px; }
 
-.event-dots {
+/* single dot: centered, ~40% of cell width */
+.event-dots.single {
   display: flex;
-  gap: 1.5px;
-  flex-wrap: wrap;
   justify-content: center;
-  padding: 0 2px;
+  width: 72%;
+  margin-bottom: 6%;
+}
+
+.event-dots.single .event-dot {
+  width: 52%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+/* 2–4 dots: stacked rows, fills bottom of cell */
+.event-dots.multi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 72%;
+  margin-bottom: 6%;
+}
+
+.dot-row {
+  display: flex;
+  gap: 2px;
+  width: 100%;
 }
 
 .event-dot {
-  width: 3px;
-  height: 3px;
+  flex: 1;
+  aspect-ratio: 1;
   border-radius: 50%;
-  flex-shrink: 0;
+  min-width: 0;
 }

@@ -6,8 +6,8 @@
 
 :root {
   --bg:            #f5f4f0;
-  --day-future:    #dddbd4;
-  --day-past:      #888880;
+  --day-future:    #eae8e2;
+  --day-past:      #dddbd4;
   --day-today-ring:#333330;
   --month-hover:   #e8e6de;
   --text-primary:  #222220;

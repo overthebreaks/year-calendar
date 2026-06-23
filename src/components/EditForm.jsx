@@ -57,7 +57,6 @@ export default function EditForm({ date, event, onSave, onDelete, onClose }) {
         placeholder="title"
         value={title}
         onChange={e => setTitle(e.target.value)}
-        onKeyDown={handleKeyDown}
       />
 
       <textarea
