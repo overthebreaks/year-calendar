@@ -1,5 +1,4 @@
 .day-square {
-  aspect-ratio: 1;
   position: relative;
   cursor: pointer;
   display: flex;

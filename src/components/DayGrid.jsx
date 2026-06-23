@@ -8,7 +8,8 @@ const DAYS = getAllDaysOfYear(YEAR)
 
 export default function DayGrid({ events, selectedDate, onDayClick }) {
   const wrapperRef = useRef(null)
-  const [gridCols, setGridCols] = useState(30)
+  const [gridCols, setGridCols] = useState(22)
+  const [gridRows, setGridRows] = useState(17)
   const [hoveredMonth, setHoveredMonth] = useState(null)
 
   useEffect(() => {
@@ -17,8 +18,10 @@ export default function DayGrid({ events, selectedDate, onDayClick }) {
     const calculate = () => {
       const w = el.offsetWidth
       const h = el.offsetHeight
-      const cols = Math.round(Math.sqrt(365 * w / h))
-      setGridCols(Math.max(cols, 10))
+      const rows = Math.ceil(Math.sqrt(365 * h / w))
+      const cols = Math.ceil(365 / rows)
+      setGridRows(Math.max(rows, 5))
+      setGridCols(Math.max(cols, 5))
     }
     calculate()
     const ro = new ResizeObserver(calculate)
@@ -44,7 +47,7 @@ export default function DayGrid({ events, selectedDate, onDayClick }) {
       )}
       <div
         className="day-grid"
-        style={{ gridTemplateColumns: `repeat(${gridCols}, 1fr)` }}
+        style={{ gridTemplateColumns: `repeat(${gridCols}, 1fr)`, gridTemplateRows: `repeat(${gridRows}, 1fr)` }}
       >
         {DAYS.map((date) => {
           const dateStr = formatDate(date)
