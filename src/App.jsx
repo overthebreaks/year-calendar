@@ -7,6 +7,7 @@ import { getSidebarCollapsed, setSidebarCollapsed as persistCollapsed } from './
 export default function App() {
   const { events, addEvent, updateEvent, deleteEvent } = useEvents()
   const [selectedDate, setSelectedDate] = useState(null)
+  const [selectedEventId, setSelectedEventId] = useState(null)
   const [collapsed, setCollapsed] = useState(() => getSidebarCollapsed())
 
   const handleToggle = useCallback(() => {
@@ -19,6 +20,16 @@ export default function App() {
 
   const handleDayClick = useCallback((dateStr) => {
     setSelectedDate(dateStr)
+    setSelectedEventId(null)
+    if (collapsed) {
+      setCollapsed(false)
+      persistCollapsed(false)
+    }
+  }, [collapsed])
+
+  const handleSelectEvent = useCallback((event) => {
+    setSelectedDate(event.date)
+    setSelectedEventId(event.id)
     if (collapsed) {
       setCollapsed(false)
       persistCollapsed(false)
@@ -30,11 +41,13 @@ export default function App() {
     if (exists) updateEvent(event)
     else addEvent(event)
     setSelectedDate(null)
+    setSelectedEventId(null)
   }, [events, addEvent, updateEvent])
 
   const handleDelete = useCallback((id) => {
     deleteEvent(id)
     setSelectedDate(null)
+    setSelectedEventId(null)
   }, [deleteEvent])
 
   return (
@@ -48,11 +61,13 @@ export default function App() {
         collapsed={collapsed}
         onToggle={handleToggle}
         selectedDate={selectedDate}
+        selectedEventId={selectedEventId}
         events={events}
         onSave={handleSave}
         onDelete={handleDelete}
         onSelectDate={setSelectedDate}
-        onClose={() => setSelectedDate(null)}
+        onSelectEvent={handleSelectEvent}
+        onClose={() => { setSelectedDate(null); setSelectedEventId(null) }}
       />
     </div>
   )

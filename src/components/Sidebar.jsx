@@ -3,15 +3,11 @@ import EventList from './EventList'
 import EditForm from './EditForm'
 import './Sidebar.css'
 
-export default function Sidebar({ collapsed, onToggle, selectedDate, events, onSave, onDelete, onSelectDate, onClose }) {
+export default function Sidebar({ collapsed, onToggle, selectedDate, selectedEventId, events, onSave, onDelete, onSelectDate, onSelectEvent, onClose }) {
   const selectedEvent = useMemo(() => {
-    if (!selectedDate) return null
-    return events.find(e => e.date === selectedDate) ?? null
-  }, [selectedDate, events])
-
-  const handleSelectEvent = (event) => {
-    onSelectDate(event.date)
-  }
+    if (!selectedEventId) return null
+    return events.find(e => e.id === selectedEventId) ?? null
+  }, [selectedEventId, events])
 
   return (
     <div className="sidebar">
@@ -28,7 +24,7 @@ export default function Sidebar({ collapsed, onToggle, selectedDate, events, onS
             onClose={onClose}
           />
         ) : (
-          <EventList events={events} onSelectEvent={handleSelectEvent} />
+          <EventList events={events} onSelectEvent={onSelectEvent} />
         )}
       </div>
     </div>
