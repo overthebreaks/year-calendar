@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import EventList from './EventList'
 import EditForm from './EditForm'
-import { parseDate } from '../lib/dates'
 import './Sidebar.css'
 
 export default function Sidebar({ collapsed, onToggle, selectedDate, events, onSave, onDelete, onSelectDate, onClose }) {
