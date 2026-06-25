@@ -1,6 +1,7 @@
 import { useMemo, useCallback } from 'react'
 import EventList from './EventList'
 import EditForm from './EditForm'
+import { supabase } from '../lib/supabase'
 import './Sidebar.css'
 
 export default function Sidebar({ collapsed, onToggle, selectedDate, selectedEventId, events, onSave, onDelete, onSelectEvent, onQuickAdd, onClose }) {
@@ -25,6 +26,9 @@ export default function Sidebar({ collapsed, onToggle, selectedDate, selectedEve
           />
         ) : (
           <EventList events={events} onSelectEvent={onSelectEvent} onQuickAdd={onQuickAdd} />
+        )}
+        {!collapsed && (
+          <button className="signout-btn" onClick={() => supabase.auth.signOut()}>sign out</button>
         )}
       </div>
     </div>

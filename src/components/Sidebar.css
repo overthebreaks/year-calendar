@@ -39,3 +39,12 @@
 .app.sidebar-collapsed .sidebar-content {
   display: none;
 }
+
+.signout-btn {
+  margin: auto 16px 12px;
+  font-size: 10px;
+  color: var(--text-secondary);
+  border-color: transparent;
+  text-align: left;
+  padding: 4px 0;
+}

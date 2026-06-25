@@ -1,53 +1,74 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { vi, describe, it, expect, beforeEach } from 'vitest'
+
+// In-memory store — same object reference so the hoisted mock factory can close over it
+const store = {}
+
+vi.mock('./supabase', () => ({
+  supabase: {
+    from: () => ({
+      select: () => ({
+        order: () => Promise.resolve({ data: Object.values(store), error: null }),
+      }),
+      upsert: (event) => {
+        store[event.id] = event
+        return Promise.resolve({ error: null })
+      },
+      delete: () => ({
+        eq: (_col, id) => {
+          delete store[id]
+          return Promise.resolve({ error: null })
+        },
+      }),
+    }),
+  },
+}))
+
 import { getEvents, saveEvent, deleteEvent, getSidebarCollapsed, setSidebarCollapsed } from './storage'
 
 beforeEach(() => {
-  // Clear all localStorage items
-  Object.keys(localStorage).forEach(key => localStorage.removeItem(key))
+  Object.keys(store).forEach(k => delete store[k])
+  localStorage.clear()
 })
 
-const e1 = { id: '1', date: '2026-03-15', type: 'deadline', title: 'tax', note: '' }
+const e1 = { id: '1', date: '2026-03-15', type: 'deadline', title: 'tax',    note: '' }
 const e2 = { id: '2', date: '2026-06-01', type: 'milestone', title: 'launch', note: '' }
 
 describe('getEvents', () => {
-  it('returns empty array when storage is empty', () => {
-    expect(getEvents()).toEqual([])
+  it('returns empty array when store is empty', async () => {
+    expect(await getEvents()).toEqual([])
   })
 })
 
 describe('saveEvent', () => {
-  it('inserts a new event', () => {
-    expect(saveEvent(e1)).toHaveLength(1)
-    expect(saveEvent(e1)[0]).toEqual(e1)
+  it('inserts a new event', async () => {
+    const result = await saveEvent(e1)
+    expect(result).toHaveLength(1)
+    expect(result[0]).toEqual(e1)
   })
-  it('updates an existing event by id', () => {
-    saveEvent(e1)
-    const result = saveEvent({ ...e1, title: 'taxes done' })
+  it('updates an existing event by id', async () => {
+    await saveEvent(e1)
+    const result = await saveEvent({ ...e1, title: 'taxes done' })
     expect(result).toHaveLength(1)
     expect(result[0].title).toBe('taxes done')
   })
-  it('persists across reads', () => {
-    saveEvent(e1)
-    expect(getEvents()[0]).toEqual(e1)
-  })
-  it('stores multiple events', () => {
-    saveEvent(e1)
-    saveEvent(e2)
-    expect(getEvents()).toHaveLength(2)
+  it('stores multiple events', async () => {
+    await saveEvent(e1)
+    await saveEvent(e2)
+    expect(await getEvents()).toHaveLength(2)
   })
 })
 
 describe('deleteEvent', () => {
-  it('removes an event by id', () => {
-    saveEvent(e1)
-    saveEvent(e2)
-    const result = deleteEvent('1')
+  it('removes an event by id', async () => {
+    await saveEvent(e1)
+    await saveEvent(e2)
+    const result = await deleteEvent('1')
     expect(result).toHaveLength(1)
     expect(result[0].id).toBe('2')
   })
-  it('does nothing for unknown id', () => {
-    saveEvent(e1)
-    expect(deleteEvent('999')).toHaveLength(1)
+  it('does nothing for unknown id', async () => {
+    await saveEvent(e1)
+    expect(await deleteEvent('999')).toHaveLength(1)
   })
 })
 

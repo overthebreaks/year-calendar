@@ -1,0 +1,38 @@
+.auth-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+  background: var(--bg);
+}
+
+.auth-box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 260px;
+}
+
+.auth-title {
+  font-size: 11px;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-sent {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.auth-error {
+  font-size: 11px;
+  color: var(--color-deadline);
+  margin: 0;
+}
