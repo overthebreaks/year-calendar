@@ -13,10 +13,12 @@ function EventDots({ events }) {
   const dots = events.slice(0, 4)
   if (!dots.length) return null
 
+  const tip = (e) => e ? `${e.title}` : undefined
+
   if (dots.length === 1) {
     return (
-      <div className="event-dots single">
-        <div className="event-dot" style={{ background: TYPE_COLORS[dots[0].type] }} />
+      <div className="event-dots">
+        <div className="event-dot" title={tip(dots[0])} style={{ background: TYPE_COLORS[dots[0].type] }} />
       </div>
     )
   }
@@ -26,22 +28,22 @@ function EventDots({ events }) {
   const hasTopRow = !!(tr || tl)
 
   return (
-    <div className="event-dots multi">
+    <div className="event-dots">
       {hasTopRow && (
         <div className="dot-row">
-          <div className="event-dot" style={{ background: tl ? TYPE_COLORS[tl.type] : 'transparent', visibility: tl ? 'visible' : 'hidden' }} />
-          <div className="event-dot" style={{ background: tr ? TYPE_COLORS[tr.type] : 'transparent' }} />
+          <div className={`event-dot${tl ? '' : ' invisible'}`} title={tip(tl)} style={tl ? { background: TYPE_COLORS[tl.type] } : {}} />
+          <div className="event-dot" title={tip(tr)} style={{ background: TYPE_COLORS[tr.type] }} />
         </div>
       )}
       <div className="dot-row">
-        <div className="event-dot" style={{ background: TYPE_COLORS[bl.type] }} />
-        <div className="event-dot" style={{ background: TYPE_COLORS[br.type] }} />
+        <div className="event-dot" title={tip(bl)} style={{ background: TYPE_COLORS[bl.type] }} />
+        <div className="event-dot" title={tip(br)} style={{ background: TYPE_COLORS[br.type] }} />
       </div>
     </div>
   )
 }
 
-export default function DaySquare({ date, status, events, isHoveredMonth, isSelected, onClick, onMouseEnter }) {
+export default function DaySquare({ date, status, events, isHoveredMonth, isSelected, monthName, onClick, onMouseEnter }) {
   const dateStr = formatDate(date)
   const handleClick = useCallback(() => onClick(dateStr), [dateStr, onClick])
 
@@ -59,6 +61,9 @@ export default function DaySquare({ date, status, events, isHoveredMonth, isSele
       onMouseEnter={onMouseEnter}
       title={dateStr}
     >
+      {monthName && isHoveredMonth && (
+        <span className="month-tag">{monthName}</span>
+      )}
       <EventDots events={events} />
     </div>
   )

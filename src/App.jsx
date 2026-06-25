@@ -28,7 +28,7 @@ export default function App() {
   }, [collapsed])
 
   const handleSelectEvent = useCallback((event) => {
-    setSelectedDate(event.date)
+    setSelectedDate(event.date ?? '')
     setSelectedEventId(event.id)
     if (collapsed) {
       setCollapsed(false)
@@ -50,6 +50,16 @@ export default function App() {
     setSelectedEventId(null)
   }, [deleteEvent])
 
+  const handleQuickAdd = useCallback(() => {
+    const today = new Date().toISOString().slice(0, 10)
+    setSelectedDate(today)
+    setSelectedEventId(null)
+    if (collapsed) {
+      setCollapsed(false)
+      persistCollapsed(false)
+    }
+  }, [collapsed])
+
   return (
     <div className={`app${collapsed ? ' sidebar-collapsed' : ''}`}>
       <DayGrid
@@ -65,8 +75,8 @@ export default function App() {
         events={events}
         onSave={handleSave}
         onDelete={handleDelete}
-        onSelectDate={setSelectedDate}
         onSelectEvent={handleSelectEvent}
+        onQuickAdd={handleQuickAdd}
         onClose={() => { setSelectedDate(null); setSelectedEventId(null) }}
       />
     </div>

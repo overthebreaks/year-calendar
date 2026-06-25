@@ -6,10 +6,32 @@
   border-top: 1px solid var(--divider);
 }
 
-.edit-form-date {
+.date-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.edit-form-date-input {
+  flex: 1;
+  min-width: 0;
   font-size: 11px;
   color: var(--text-secondary);
   letter-spacing: 0.04em;
+}
+
+.edit-form-date-input.date-cleared {
+  text-decoration: line-through;
+}
+
+.date-clear-btn {
+  flex-shrink: 0;
+  border: none;
+  padding: 0 2px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--text-secondary);
+  background: transparent;
 }
 
 .type-selector {

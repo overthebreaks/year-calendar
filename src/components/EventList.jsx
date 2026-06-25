@@ -24,18 +24,19 @@ function groupByMonth(events) {
   return [...groups.entries()].map(([, items]) => items)
 }
 
-export default function EventList({ events, onSelectEvent }) {
-  const { upcoming, past } = useMemo(() => {
-    const today = new Date().toISOString().slice(0, 10)
-    const sorted = [...events].sort((a, b) => a.date.localeCompare(b.date))
-    return {
-      upcoming: sorted.filter(e => e.date >= today),
-      past:     sorted.filter(e => e.date < today).reverse(),
-    }
+export default function EventList({ events, onSelectEvent, onQuickAdd }) {
+  const { dated, undated } = useMemo(() => {
+    const dated   = [...events].filter(e => e.date).sort((a, b) => a.date.localeCompare(b.date))
+    const undated = [...events].filter(e => !e.date).sort((a, b) => a.title.localeCompare(b.title))
+    return { dated, undated }
   }, [events])
 
+  const quickAddBtn = (
+    <button className="quick-add-btn" onClick={onQuickAdd}>+ new event</button>
+  )
+
   if (events.length === 0) {
-    return <div className="event-list"><p className="event-list-empty">click a day to add an event</p></div>
+    return <div className="event-list"><p className="event-list-empty">click a day to add an event</p>{quickAddBtn}</div>
   }
 
   const renderGroup = (group, idx) => (
@@ -52,19 +53,19 @@ export default function EventList({ events, onSelectEvent }) {
 
   return (
     <div className="event-list">
-      {upcoming.length > 0 && (
-        <>
-          <div className="event-section-label">upcoming</div>
-          {groupByMonth(upcoming).map(renderGroup)}
-        </>
+      {groupByMonth(dated).map(renderGroup)}
+      {undated.length > 0 && (
+        <div className="undated-section">
+          <div className="event-section-label">no date</div>
+          {undated.map(e => (
+            <div key={e.id} className="event-item" onClick={() => onSelectEvent(e)}>
+              <div className="event-dot-large" style={{ background: TYPE_COLORS[e.type] }} />
+              <span className="event-title">{e.title}</span>
+            </div>
+          ))}
+        </div>
       )}
-      {upcoming.length > 0 && past.length > 0 && <hr className="section-divider" />}
-      {past.length > 0 && (
-        <>
-          <div className="event-section-label">past</div>
-          {groupByMonth(past).map(renderGroup)}
-        </>
-      )}
+      {quickAddBtn}
     </div>
   )
 }

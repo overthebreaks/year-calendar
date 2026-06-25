@@ -1,32 +1,34 @@
-const EVENTS_KEY = 'year-calendar-events'
+import { supabase } from './supabase'
+
 const SIDEBAR_KEY = 'year-calendar-sidebar-collapsed'
 
-export function getEvents() {
-  try {
-    return JSON.parse(localStorage.getItem(EVENTS_KEY)) ?? []
-  } catch {
-    return []
-  }
+export async function getEvents() {
+  const { data, error } = await supabase
+    .from('events')
+    .select('*')
+    .order('date', { ascending: true, nullsFirst: true })
+  if (error) { console.error('getEvents:', error); return [] }
+  return data
 }
 
-export function saveEvent(event) {
-  const events = getEvents()
-  const idx = events.findIndex(e => e.id === event.id)
-  if (idx >= 0) {
-    events[idx] = event
-  } else {
-    events.push(event)
-  }
-  localStorage.setItem(EVENTS_KEY, JSON.stringify(events))
-  return events
+export async function saveEvent(event) {
+  const { error } = await supabase
+    .from('events')
+    .upsert(event, { onConflict: 'id' })
+  if (error) console.error('saveEvent:', error)
+  return getEvents()
 }
 
-export function deleteEvent(id) {
-  const events = getEvents().filter(e => e.id !== id)
-  localStorage.setItem(EVENTS_KEY, JSON.stringify(events))
-  return events
+export async function deleteEvent(id) {
+  const { error } = await supabase
+    .from('events')
+    .delete()
+    .eq('id', id)
+  if (error) console.error('deleteEvent:', error)
+  return getEvents()
 }
 
+// Sidebar preference stays local — no need to sync across devices
 export function getSidebarCollapsed() {
   return localStorage.getItem(SIDEBAR_KEY) === 'true'
 }

@@ -42,9 +42,6 @@ export default function DayGrid({ events, selectedDate, onDayClick }) {
 
   return (
     <div className="day-grid-wrapper" ref={wrapperRef} onMouseLeave={handleMouseLeave}>
-      {hoveredMonth !== null && (
-        <div className="month-label">{getMonthName(hoveredMonth)}</div>
-      )}
       <div
         className="day-grid"
         style={{ gridTemplateColumns: `repeat(${gridCols}, 1fr)`, gridTemplateRows: `repeat(${gridRows}, 1fr)` }}
@@ -52,6 +49,7 @@ export default function DayGrid({ events, selectedDate, onDayClick }) {
         {DAYS.map((date) => {
           const dateStr = formatDate(date)
           const monthIdx = getMonthIndex(date)
+          const isFirstOfMonth = date.getDate() === 1
           return (
             <DaySquare
               key={dateStr}
@@ -60,6 +58,7 @@ export default function DayGrid({ events, selectedDate, onDayClick }) {
               events={eventsByDate[dateStr] ?? []}
               isHoveredMonth={hoveredMonth === monthIdx}
               isSelected={selectedDate === dateStr}
+              monthName={isFirstOfMonth ? getMonthName(monthIdx) : null}
               onClick={onDayClick}
               onMouseEnter={() => setHoveredMonth(monthIdx)}
             />

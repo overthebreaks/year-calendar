@@ -9,11 +9,13 @@ const TYPES = [
 ]
 
 export default function EditForm({ date, event, onSave, onDelete, onClose }) {
-  const [type, setType]   = useState(event?.type ?? 'event')
-  const [title, setTitle] = useState(event?.title ?? '')
-  const [note, setNote]   = useState(event?.note ?? '')
+  const [editDate, setEditDate] = useState(date)
+  const [type, setType]        = useState(event?.type ?? 'event')
+  const [title, setTitle]      = useState(event?.title ?? '')
+  const [note, setNote]        = useState(event?.note ?? '')
 
   useEffect(() => {
+    setEditDate(date)
     setType(event?.type ?? 'event')
     setTitle(event?.title ?? '')
     setNote(event?.note ?? '')
@@ -23,12 +25,12 @@ export default function EditForm({ date, event, onSave, onDelete, onClose }) {
     if (!title.trim()) return
     onSave({
       id:    event?.id ?? crypto.randomUUID(),
-      date,
+      date:  editDate,
       type,
       title: title.trim(),
       note:  note.trim(),
     })
-  }, [date, event, type, title, note, onSave])
+  }, [editDate, event, type, title, note, onSave])
 
   const handleKeyDown = useCallback((e) => {
     if (e.key === 'Enter') { e.preventDefault(); handleSave() }
@@ -37,7 +39,17 @@ export default function EditForm({ date, event, onSave, onDelete, onClose }) {
 
   return (
     <div className="edit-form" onKeyDown={handleKeyDown}>
-      <div className="edit-form-date">{date}</div>
+      <div className="date-field">
+        <input
+          type="date"
+          className={`edit-form-date-input${!editDate ? ' date-cleared' : ''}`}
+          value={editDate}
+          onChange={e => setEditDate(e.target.value)}
+        />
+        {editDate && (
+          <button className="date-clear-btn" onClick={() => setEditDate('')}>×</button>
+        )}
+      </div>
 
       <div className="type-selector">
         {TYPES.map(t => (

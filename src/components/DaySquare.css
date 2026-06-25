@@ -1,53 +1,64 @@
 .day-square {
   position: relative;
   cursor: pointer;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
   transition: background 0.08s ease;
 }
 
-.day-square.past    { background: var(--day-past); }
-.day-square.future  { background: var(--day-future); }
-.day-square.today   { background: var(--day-future); box-shadow: inset 0 0 0 1.5px var(--day-today-ring); }
+.day-square.past   { background: var(--day-past); box-shadow: inset 0 0 0 1px var(--day-past-border); }
+.day-square.future { background: var(--bg); box-shadow: inset 0 0 0 1px #222220; }
+.day-square.today  { background: var(--bg); box-shadow: inset 0 0 0 2px var(--day-today-ring); }
 
-.day-square.hovered-month { background: var(--month-hover); }
-.day-square.today.hovered-month { background: var(--month-hover); box-shadow: inset 0 0 0 1.5px var(--day-today-ring); }
+/* month hover: border only changes, background stays as-is */
+.day-square.hovered-month { box-shadow: inset 0 0 0 1.5px var(--month-hover-border); }
 
 .day-square.selected { outline: 1.5px solid var(--text-primary); outline-offset: -1px; }
 
-/* single dot: centered, ~40% of cell width */
-.event-dots.single {
+/* dot container: absolutely centered in cell */
+.event-dots {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68%;
   display: flex;
-  justify-content: center;
-  width: 72%;
-  margin-bottom: 6%;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
 }
 
-.event-dots.single .event-dot {
-  width: 52%;
+/* single dot: full container width → large circle centered in cell */
+.event-dots > .event-dot {
+  width: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
 }
 
-/* 2–4 dots: stacked rows, fills bottom of cell */
-.event-dots.multi {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  width: 72%;
-  margin-bottom: 6%;
-}
-
+/* 2-col rows: 2d + gap = container width = single dot diameter */
 .dot-row {
   display: flex;
   gap: 2px;
   width: 100%;
 }
 
-.event-dot {
+.dot-row .event-dot {
   flex: 1;
   aspect-ratio: 1;
   border-radius: 50%;
   min-width: 0;
+}
+
+.event-dot.invisible {
+  visibility: hidden;
+}
+
+.month-tag {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--text-secondary);
+  pointer-events: none;
+  letter-spacing: 0.06em;
+  z-index: 1;
 }

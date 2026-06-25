@@ -1,23 +1,23 @@
-import { useState, useCallback } from 'react'
-import {
-  getEvents,
-  saveEvent,
-  deleteEvent as storageDelete,
-} from '../lib/storage'
+import { useState, useEffect, useCallback } from 'react'
+import { getEvents, saveEvent, deleteEvent as storageDelete } from '../lib/storage'
 
 export function useEvents() {
-  const [events, setEvents] = useState(() => getEvents())
+  const [events, setEvents] = useState([])
 
-  const addEvent = useCallback((event) => {
-    setEvents(saveEvent(event))
+  useEffect(() => {
+    getEvents().then(setEvents)
   }, [])
 
-  const updateEvent = useCallback((event) => {
-    setEvents(saveEvent(event))
+  const addEvent = useCallback(async (event) => {
+    setEvents(await saveEvent(event))
   }, [])
 
-  const deleteEvent = useCallback((id) => {
-    setEvents(storageDelete(id))
+  const updateEvent = useCallback(async (event) => {
+    setEvents(await saveEvent(event))
+  }, [])
+
+  const deleteEvent = useCallback(async (id) => {
+    setEvents(await storageDelete(id))
   }, [])
 
   return { events, addEvent, updateEvent, deleteEvent }

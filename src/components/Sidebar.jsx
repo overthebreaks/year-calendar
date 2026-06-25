@@ -1,9 +1,9 @@
-import { useMemo } from 'react'
+import { useMemo, useCallback } from 'react'
 import EventList from './EventList'
 import EditForm from './EditForm'
 import './Sidebar.css'
 
-export default function Sidebar({ collapsed, onToggle, selectedDate, selectedEventId, events, onSave, onDelete, onSelectEvent, onClose }) {
+export default function Sidebar({ collapsed, onToggle, selectedDate, selectedEventId, events, onSave, onDelete, onSelectEvent, onQuickAdd, onClose }) {
   const selectedEvent = useMemo(() => {
     if (!selectedEventId) return null
     return events.find(e => e.id === selectedEventId) ?? null
@@ -15,7 +15,7 @@ export default function Sidebar({ collapsed, onToggle, selectedDate, selectedEve
         {collapsed ? '›' : '‹'}
       </button>
       <div className="sidebar-content">
-        {selectedDate ? (
+        {selectedDate !== null ? (
           <EditForm
             date={selectedDate}
             event={selectedEvent}
@@ -24,7 +24,7 @@ export default function Sidebar({ collapsed, onToggle, selectedDate, selectedEve
             onClose={onClose}
           />
         ) : (
-          <EventList events={events} onSelectEvent={onSelectEvent} />
+          <EventList events={events} onSelectEvent={onSelectEvent} onQuickAdd={onQuickAdd} />
         )}
       </div>
     </div>

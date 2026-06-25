@@ -6,18 +6,18 @@
 
 :root {
   --bg:            #f5f4f0;
-  --day-future:    #eae8e2;
   --day-past:      #dddbd4;
+  --day-past-border: #9a9892;
   --day-today-ring:#333330;
-  --month-hover:   #e8e6de;
+  --month-hover-border: var(--color-deadline);
   --text-primary:  #222220;
   --text-secondary:#999994;
   --divider:       #e0ded8;
 
-  --color-deadline: #c0392b;
-  --color-milestone:#b8860b;
-  --color-event:    #2e6b8a;
-  --color-goal:     #4a7c59;
+  --color-deadline: #b03030;
+  --color-milestone:#c49a10;
+  --color-event:    #2b5499;
+  --color-goal:     #2b6b50;
 
   --sidebar-width: 280px;
   --sidebar-collapsed-width: 32px;
